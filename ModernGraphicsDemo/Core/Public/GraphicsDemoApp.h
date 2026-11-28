@@ -47,9 +47,9 @@ public: // Getters, Setters
     const WCHAR* GetTitle() const { return m_title.c_str(); }
 
     /**  */
-    void SetCustomWindowText(LPCWSTR text);
-    
-    /** 에셋 절대경로 = > 상대경로 변환 */
+    void ParseCommandLineArgs(_In_reads_(argc) WCHAR* argv[], int argc);
+
+    /** 에셋 절대경로 => 상대경로 변환 */
     std::wstring GetAssetFullPath(LPCWSTR assetName);
 
 private: // 그래픽스 Initializer, Helper
@@ -62,8 +62,6 @@ private: // 그래픽스 Initializer, Helper
     void PopulateCommandList();
 
     void WaitForPreviousFrame();
-
-    void ParseCommandLineArgs(_In_reads_(argc) WCHAR* argv[], int argc);
 
     /**
      * Direct3D 12를 지원하는 하드웨어 어댑터를 가져온다. 지원하는 하드웨어가 없을 시, `ppAdapter`는 `nullptr`
@@ -116,7 +114,7 @@ private:
     ComPtr<ID3D12PipelineState>       m_pipelineState;
     ComPtr<ID3D12GraphicsCommandList> m_commandList;
 
-    // 애플리케이션 자원
+    // GPU 리소스
     ComPtr<ID3D12Resource>   m_vertexBuffer;
     D3D12_VERTEX_BUFFER_VIEW m_vertexBufferView;
 

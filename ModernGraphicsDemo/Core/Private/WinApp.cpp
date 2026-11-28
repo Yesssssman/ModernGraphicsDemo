@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "WinApp.h"
 #include "GraphicsDemoApp.h"
 
@@ -6,7 +6,7 @@ HWND WinApp::m_hwnd = nullptr;
 
 int WinApp::Run(GraphicsDemoApp* pSample, HINSTANCE hInstance, int nCmdShow)
 {
-    // Parse the command line parameters
+    // Command Line 파라미터 파싱
     int argc;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     pSample->ParseCommandLineArgs(argv, argc);
@@ -41,7 +41,7 @@ int WinApp::Run(GraphicsDemoApp* pSample, HINSTANCE hInstance, int nCmdShow)
     );
 
     // Initialize the sample. OnInit is defined in each child-implementation of DXSample.
-    pSample->OnInit();
+    pSample->Init();
 
     ShowWindow(m_hwnd, nCmdShow);
 
@@ -57,7 +57,7 @@ int WinApp::Run(GraphicsDemoApp* pSample, HINSTANCE hInstance, int nCmdShow)
         }
     }
 
-    pSample->OnDestroy();
+    pSample->Destroy();
 
     // Return this part of the WM_QUIT message to Windows.
     return static_cast<char>(msg.wParam);
@@ -86,15 +86,15 @@ LRESULT CALLBACK WinApp::WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPAR
     case WM_KEYUP:
         if (pSample)
         {
-            pSample->OnKeyUp(static_cast<UINT8>(wParam));
+            pSample->OnKeyRelease(static_cast<UINT8>(wParam));
         }
         return 0;
 
     case WM_PAINT:
         if (pSample)
         {
-            pSample->OnUpdate();
-            pSample->OnRender();
+            pSample->Update();
+            pSample->Render();
         }
         return 0;
     case WM_DESTROY:
